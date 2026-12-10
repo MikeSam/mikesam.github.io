@@ -233,9 +233,10 @@ section {
   font: 0.8125rem/1.6 var(--font-mono);
 }
 
-/* Theme switcher: pinned to the top-right corner, showing a sun or a moon */
+/* Language and theme switches stay together in the top-right corner. */
 
-.theme-toggle {
+.theme-toggle,
+.language-toggle {
   position: fixed;
   top: 0.75rem;
   right: 0.75rem;
@@ -252,20 +253,37 @@ section {
   cursor: pointer;
 }
 
+.language-toggle {
+  right: 3.5rem;
+  width: 2.75rem;
+  border-radius: 999px;
+  font: 600 0.75rem/1 var(--font-mono);
+}
+
 @media (min-width: 64rem) {
-  .theme-toggle {
+  .theme-toggle,
+  .language-toggle {
     top: 1.5rem;
+  }
+
+  .theme-toggle {
     right: 1.5rem;
+  }
+
+  .language-toggle {
+    right: 4.25rem;
   }
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.language-toggle:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
 
 /* Hidden until the script is ready; without it the page follows the system. */
 .theme-toggle[hidden],
+.language-toggle[hidden],
 .theme-toggle[data-next="light"] .icon-moon,
 .theme-toggle[data-next="dark"] .icon-sun {
   display: none;

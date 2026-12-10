@@ -47,6 +47,7 @@
 
   const root = document.documentElement;
   const cvLink = document.querySelector('a[data-i18n="cv"]');
+  const languageToggle = document.getElementById('language-toggle');
 
   // Read the English once, so switching back needs no second dictionary.
   const texts = [...document.querySelectorAll('[data-i18n]')].map((el) => [el, el.dataset.i18n, el.innerHTML]);
@@ -55,6 +56,9 @@
   const apply = (lang) => {
     const russian = lang === 'ru';
     root.lang = lang;
+    languageToggle.textContent = russian ? 'EN' : 'RU';
+    languageToggle.dataset.lang = russian ? 'en' : 'ru';
+    languageToggle.ariaLabel = russian ? 'Переключить на английский' : 'Switch to Russian';
     cvLink.href = russian ? 'docs/Mikhail-Samarin-CV-RU.pdf' : 'docs/Mikhail-Samarin-CV.pdf';
     // Every value is a static string from this file, so innerHTML is safe here.
     for (const [el, key, english] of texts) el.innerHTML = russian ? ru[key] : english;
@@ -65,17 +69,20 @@
   try {
     if (localStorage.getItem('lang') === 'ru') apply('ru');
   } catch {}
+  languageToggle.hidden = false;
 
-  // Both language names in the Languages line are switches; the current one does nothing.
-  // The line is re-rendered on every switch, so the listener sits on the line itself.
+  // Both controls share the language preference; the text line is re-rendered on switching.
   const line = document.querySelector('[data-i18n="languages"]');
-  line.addEventListener('click', (event) => {
-    const lang = event.target.closest('[data-lang]')?.dataset.lang;
+  const switchLanguage = (event) => {
+    const button = event.target.closest('[data-lang]');
+    const lang = button?.dataset.lang;
     if (!lang || lang === root.lang) return;
     apply(lang);
-    line.querySelector(`[data-lang="${lang}"]`).focus();
+    (button === languageToggle ? languageToggle : line.querySelector(`[data-lang="${lang}"]`)).focus();
     try {
       localStorage.setItem('lang', lang);
     } catch {}
-  });
+  };
+  line.addEventListener('click', switchLanguage);
+  languageToggle.addEventListener('click', switchLanguage);
 }
