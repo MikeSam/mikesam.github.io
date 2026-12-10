@@ -7,7 +7,7 @@
     role: 'Ведущий инженер-программист',
     pitch: 'Продуктовый инженер: начинаю с проблемы клиента, а затем создаю приложение, которое её решает.',
     contact: 'Контакты',
-    cv: 'Скачать резюме (EN)',
+    cv: 'Скачать резюме',
     sections: 'Разделы',
     toLight: 'Включить светлую тему',
     toDark: 'Включить тёмную тему',
@@ -46,6 +46,7 @@
   };
 
   const root = document.documentElement;
+  const cvLink = document.querySelector('a[data-i18n="cv"]');
 
   // Read the English once, so switching back needs no second dictionary.
   const texts = [...document.querySelectorAll('[data-i18n]')].map((el) => [el, el.dataset.i18n, el.innerHTML]);
@@ -54,6 +55,7 @@
   const apply = (lang) => {
     const russian = lang === 'ru';
     root.lang = lang;
+    cvLink.href = russian ? 'docs/Mikhail-Samarin-CV-RU.pdf' : 'docs/Mikhail-Samarin-CV.pdf';
     // Every value is a static string from this file, so innerHTML is safe here.
     for (const [el, key, english] of texts) el.innerHTML = russian ? ru[key] : english;
     for (const [el, key, english] of labels) el.ariaLabel = russian ? ru[key] : english;
