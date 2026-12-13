@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="is-loading" style="--lit: 0.2">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -17,9 +17,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="preload" href="./assets/hero-rim-D5z3O4Tx.webp" as="image" />
-    <script type="module" crossorigin src="./assets/index-Djyr4Oe_.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DKc_cVi2.css">
+    <link rel="preload" href="./assets/hero-rim-D5z3O4Tx.webp" as="image" fetchpriority="high" />
+    <script type="module" crossorigin src="./assets/index-CFKkv-yP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BC8Jk-vn.css">
   </head>
   <body>
     <div class="ground" aria-hidden="true"></div>
@@ -37,6 +37,14 @@
         <div data-sc-stage class="hero">
           <p class="wordmark">SF-26 <span>Unofficial fan site</span></p>
           <div class="hero__year" aria-hidden="true">2026</div>
+          <!-- Start lights: they run, again and again, until the 3D car is ready. Then the page opens. -->
+          <div class="loader" role="progressbar" aria-label="Loading the 3D car">
+            <i class="loader__light is-lit"></i>
+            <i class="loader__light"></i>
+            <i class="loader__light"></i>
+            <i class="loader__light"></i>
+            <i class="loader__light"></i>
+          </div>
           <img
             class="hero__car"
             src="./assets/hero-rim-D5z3O4Tx.webp"
@@ -47,6 +55,7 @@
           />
           <div class="hero__streaks" aria-hidden="true"></div>
           <div class="hero__scrim" aria-hidden="true"></div>
+          <p class="loader__label" aria-hidden="true">Getting the car to the grid</p>
           <div class="hero__copy" data-sc-cue="0 1 0 0">
             <h1><span>Ferrari 2026</span></h1>
             <p class="lede">SF-26. The first Ferrari built for the new Formula 1 rules.</p>
