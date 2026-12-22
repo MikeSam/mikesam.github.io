@@ -18,8 +18,8 @@
       crossorigin
     />
     <link rel="preload" href="./assets/hero-rim-Ba7CbNej.webp" as="image" fetchpriority="high" />
-    <script type="module" crossorigin src="./assets/index-7_E8Xaqn.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DMdkP-SJ.css">
+    <script type="module" crossorigin src="./assets/index-DMoE9-_O.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DEhzF2s-.css">
   </head>
   <body>
     <div class="ground" aria-hidden="true"></div>
@@ -168,8 +168,9 @@
         </div>
       </section>
 
-      <!-- Acts 4 and 5: the two halves are welded together, and the picture becomes a real car. One pinned stage. -->
-      <section id="machine" class="machine" data-sc-act="pin" data-sc-span="5.8" aria-labelledby="machine-title">
+      <!-- Acts 4 and 5: the two halves are welded together, and the picture becomes a real car, which
+           comes apart and goes back together. One pinned stage. -->
+      <section id="machine" class="machine" data-sc-act="pin" data-sc-span="8.8" aria-labelledby="machine-title">
         <div data-sc-stage>
           <img
             class="machine__poster"
@@ -203,11 +204,12 @@
 
           <div class="close__scrim" aria-hidden="true"></div>
           <div class="close">
-            <h2 id="machine-title" data-sc-cue="0.865 1 0.35 0">
+            <h2 id="machine-title" data-sc-cue="0.926 1 0.35 0">
               <span>Forza<br />Ferrari.</span>
             </h2>
-            <div class="close__actions" data-sc-cue="0.88 1 0.4 0">
+            <div class="close__actions" data-sc-cue="0.935 1 0.4 0">
               <button type="button" class="cta" data-action="spin">Spin the SF-26</button>
+              <button type="button" class="cta cta--quiet" data-action="take-apart">Take apart</button>
               <div class="zoom" role="group" aria-label="Zoom the car">
                 <button type="button" data-action="zoom-out" aria-label="Zoom out" disabled>&minus;</button
                 ><button type="button" data-action="zoom-in" aria-label="Zoom in">+</button>
@@ -215,7 +217,23 @@
               <p class="small">Drag the car any way you like. Pinch to zoom.</p>
             </div>
           </div>
-          <footer class="footer" data-sc-cue="0.895 1 0.4 0">
+          <p class="teardown__hint small" role="status"></p>
+          <div class="teardown__tags"></div>
+          <aside class="sheet" aria-labelledby="sheet-name" hidden>
+            <div class="sheet__body">
+              <h3 id="sheet-name" tabindex="-1"></h3>
+              <p class="sheet__text"></p>
+              <dl></dl>
+              <ul></ul>
+              <p class="sheet__note">Figures are the general 2026 rules, not Ferrari’s own data.</p>
+            </div>
+            <div class="sheet__nav">
+              <button type="button" data-step="-1">Previous</button>
+              <button type="button" class="sheet__all">All parts</button>
+              <button type="button" data-step="1">Next</button>
+            </div>
+          </aside>
+          <footer class="footer" data-sc-cue="0.944 1 0.4 0">
             <p>
               Unofficial, non-commercial fan site. Not affiliated with or endorsed by Scuderia Ferrari HP, Ferrari
               S.p.A., the drivers or any sponsor. All names, logos and marks belong to their owners. This website is
@@ -229,7 +247,7 @@
               >
               by <a href="https://sketchfab.com/Tyler_Dave">Dave Love SketchFab</a>,
               <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changed: compressed, new materials
-              and lighting, number and name markings edited.
+              and lighting, number and name markings edited, split into parts.
             </p>
             <a href="https://www.ferrari.com/en-EN/formula1">Official team page</a>
           </footer>
